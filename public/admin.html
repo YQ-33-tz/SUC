@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="0; url=admin/">
+  <title>正在前往管理面板…</title>
+  <style>
+    html { background: #0c0c0c; color: #f4f4f4; font: 16px/1.8 system-ui, sans-serif; }
+    body { max-width: 640px; margin: 0 auto; padding: 72px 24px; }
+    a { color: inherit; }
+    code { font-family: Consolas, monospace; }
+  </style>
+  <script>
+    window.location.replace(new URL('./admin/' + window.location.search + window.location.hash, window.location.href).href);
+  </script>
+</head>
+<body>
+  <p>正在前往 SUC 管理面板…</p>
+  <p>如果没有自动跳转，请<a href="admin/">点击这里</a>。</p>
+  <noscript><p>请启用 JavaScript，或手动打开 <code>admin/</code>。</p></noscript>
+</body>
+</html>

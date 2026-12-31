@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://yq-33-tz.github.io/SUC/sitemap.xml

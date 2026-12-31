@@ -1,0 +1,25 @@
+{
+  "name": "SUC 档案终端",
+  "wordmark": "SUC",
+  "tagline": "收存不该被遗忘的记录。",
+  "description": "SUC 是一个个人虚构档案库，公开陈列异常生命、世界规则、器物与故事。无需注册即可直接阅览全部卷宗，也可创建账户（由站点数据库保存，静态预览时存于浏览器本地）。",
+  "heroWordmark": "SUC",
+  "heroExpansion": "Secure（控制），Utilize（利用），Crush（镇压）",
+  "heroMotto": "为让人民不会生活在恐惧与未知当中，我们控制，我们利用，我们镇压一切危害现实世界的生物，灵体，实体",
+  "siteUrl": "https://yq-33-tz.github.io/SUC/",
+  "repo": "YQ-33-tz/SUC",
+  "branch": "main",
+  "authMethods": ["token"],
+  "authBaseUrl": "",
+  "categories": [
+    "人物档案",
+    "规则档案",
+    "组织档案",
+    "器物档案",
+    "项目档案",
+    "序列档案",
+    "故事档案",
+    "站务档案"
+  ],
+  "statuses": ["已归档", "已修订", "设计稿", "待核验", "已封存"]
+}

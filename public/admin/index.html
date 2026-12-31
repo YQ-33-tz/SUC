@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>管理面板 · SUC 档案终端</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #0c0c0c;
+      --paper: #f4f4f4;
+      --muted: #a7a39b;
+      --line: #33312e;
+      --panel: #131312;
+      --red: #c80005;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      --mono: "Cascadia Mono", Consolas, "Liberation Mono", "SFMono-Regular", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+    }
+
+    a { color: inherit; text-underline-offset: 0.2em; }
+
+    #cms-loading {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-content: center;
+      gap: 18px;
+      padding: 28px;
+      text-align: center;
+      background: var(--ink);
+      color: var(--paper);
+      font: 15px/1.7 var(--sans);
+    }
+
+    #cms-loading .loader-mark {
+      font: 800 clamp(4rem, 13vw, 8rem)/0.8 "Arial Black", "Helvetica Neue", sans-serif;
+      letter-spacing: -0.08em;
+    }
+
+    #cms-loading .loader-note {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    #cms-loading .loader-line {
+      width: 160px;
+      height: 2px;
+      margin: 0 auto;
+      background: var(--paper);
+    }
+
+    #cms-loading .slow { visibility: hidden; }
+
+    body:has(.app-shell) #cms-loading { display: none; }
+
+    .offline-shell {
+      display: none;
+      width: min(820px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: clamp(40px, 8vw, 104px) 0 64px;
+    }
+
+    html.is-offline #cms-loading { display: none; }
+    html.is-offline .offline-shell { display: block; }
+
+    .offline-topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font: 12px/1.5 var(--mono);
+      letter-spacing: 0.04em;
+    }
+
+    .offline-shell h1 {
+      margin: 54px 0 14px;
+      font-size: clamp(2.5rem, 7vw, 4.8rem);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+
+    .offline-lede {
+      max-width: 620px;
+      margin: 0 0 36px;
+      color: #c5c1b8;
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .offline-card {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .offline-card h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .offline-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .offline-card code {
+      padding: 0.1em 0.35em;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 0.88em;
+    }
+
+    .offline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .offline-button {
+      display: inline-block;
+      padding: 12px 18px;
+      border: 1px solid var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .offline-button--quiet {
+      border-color: var(--line);
+      background: transparent;
+      color: var(--paper);
+    }
+
+    .offline-foot {
+      margin-top: 44px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+  </style>
+  <style id="suc-admin-ui">
+    /* Local copies keep Sveltia's interface usable on networks where the
+       upstream font CDN is unavailable. Unique family names also avoid a
+       failed remote @font-face taking precedence over the local files.
+       The icon font is large enough to be throttled by Pages in some
+       networks, so try the same pinned font package over unpkg first and
+       keep the verified local copy as the offline/self-hosted fallback. */
+    @font-face {
+      font-family: "SUC Admin Sans";
+      font-style: normal;
+      font-display: swap;
+      font-weight: 200 900;
+      src: url("./vendor/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "SUC Admin Sans";
+      font-style: italic;
+      font-display: swap;
+      font-weight: 200 900;
+      src: url("./vendor/fonts/source-sans-3-latin-wght-italic.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "SUC Admin Mono";
+      font-style: normal;
+      font-display: swap;
+      font-weight: 400;
+      src: url("./vendor/fonts/noto-mono-latin-400-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "SUC Admin Icons";
+      font-style: normal;
+      font-display: block;
+      font-weight: 400;
+      src: url("https://unpkg.com/@fontsource-variable/material-symbols-outlined@5.2.8/files/material-symbols-outlined-latin-wght-normal.woff2") format("woff2"),
+           url("./vendor/fonts/material-symbols-outlined-latin-wght-normal.woff2") format("woff2");
+    }
+    :root, .app-shell {
+      --sui-font-family-body: "SUC Admin Sans", system-ui, "Microsoft YaHei", sans-serif !important;
+      --sui-font-family-monospace: "SUC Admin Mono", ui-monospace, Consolas, monospace !important;
+      --sui-control-font-family: var(--sui-font-family-body) !important;
+      --sui-textbox-font-family: var(--sui-font-family-body) !important;
+    }
+    .material-symbols-outlined { font-family: "SUC Admin Icons" !important; }
+  </style>
+</head>
+<body>
+  <div id="cms-loading" role="status" aria-live="polite">
+    <div class="loader-mark" aria-hidden="true">SUC</div>
+    <div class="loader-line" aria-hidden="true"></div>
+    <p>正在载入档案管理面板…</p>
+    <p class="loader-note">首次载入需要获取 Sveltia CMS 的界面脚本。</p>
+  </div>
+
+  <main class="offline-shell" id="offline-preview">
+    <div class="offline-topline">
+      <span>SUC://ADMIN/CONTENT</span>
+      <span>OFFLINE PREVIEW</span>
+    </div>
+    <h1>管理面板，部署后生效。</h1>
+    <p class="offline-lede">
+      你现在是通过 <code>file://</code> 离线打开预览文件。档案内容本身可以双击浏览；管理面板需要访问 GitHub，因此只在部署到 HTTPS 站点后启用。
+    </p>
+    <section class="offline-card" aria-labelledby="offline-next-title">
+      <h2 id="offline-next-title">如何进入真正的管理面板</h2>
+      <p>
+        将站点部署到 GitHub Pages 后打开 <code>/admin/</code>。在仓库中直接编辑 Markdown，或在本地运行 <code>pnpm dev</code> 后访问 <code>http://localhost:4173/admin/</code>。没有自建账号密码，也不需要数据库。
+      </p>
+    </section>
+    <div class="offline-actions">
+      <a class="offline-button" href="../index.html">返回档案终端</a>
+      <a class="offline-button offline-button--quiet" href="../about.html">查看阅览说明</a>
+    </div>
+    <p class="offline-foot">
+      部署后，这里由 Sveltia CMS 接管：只管理 <code>content/*.md</code> 与 <code>public/uploads/</code>。保存会提交到 GitHub 仓库，并触发自动重建。
+    </p>
+  </main>
+
+  <noscript>
+    <p style="padding:28px;text-align:center;">管理面板需要 JavaScript。请启用后重新打开。</p>
+  </noscript>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var loading = document.getElementById('cms-loading');
+
+      if (!window.location.pathname.endsWith('/') && window.location.protocol !== 'file:') {
+        window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
+        return;
+      }
+
+      if (window.location.protocol === 'file:') {
+        root.classList.add('is-offline');
+        return;
+      }
+
+      // The UI bundle is fetched from a pinned CDN first, because a cold GitHub
+      // Pages transfer is noticeably slow from some networks. The complete
+      // matching bundle (including lazy chunks) is also in ./vendor as a
+      // self-hosted fallback. Only the CMS script uses the CDN; the site and
+      // all archive content remain same-origin static files.
+      function loadCmsScript(src, timeoutMs) {
+        return new Promise(function (resolve, reject) {
+          var script = document.createElement('script');
+          var finished = false;
+          var timer = 0;
+
+          function settle(error) {
+            if (finished) return;
+            finished = true;
+            window.clearTimeout(timer);
+            script.onload = script.onerror = null;
+            if (error) {
+              script.remove();
+              reject(error);
+            } else {
+              resolve();
+            }
+          }
+
+          script.src = src;
+          script.async = true;
+          script.onload = function () { settle(); };
+          script.onerror = function () { settle(new Error('script error')); };
+          if (timeoutMs) {
+            timer = window.setTimeout(function () { settle(new Error('timeout')); }, timeoutMs);
+          }
+          document.body.appendChild(script);
+        });
+      }
+
+      var localSrc = './vendor/sveltia-cms.js';
+      var cdnSrc = 'https://unpkg.com/@sveltia/cms@5.26.0/dist/sveltia-cms.js';
+      var isLocalPreview = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+
+      function cdnReachable(url) {
+        return new Promise(function (resolve) {
+          var abort = new AbortController();
+          var timer = window.setTimeout(function () { abort.abort(); resolve(false); }, 5000);
+          window.fetch(url, { method: 'HEAD', mode: 'cors', cache: 'no-store', signal: abort.signal })
+            .then(function (response) { window.clearTimeout(timer); resolve(response.ok); })
+            .catch(function () { window.clearTimeout(timer); resolve(false); });
+        });
+      }
+
+      (async function () {
+        var note = loading && loading.querySelector('.loader-note');
+        var useLocal = isLocalPreview || window.location.search.indexOf('local=1') !== -1;
+
+        // Probe the CDN without executing anything before choosing exactly one
+        // source. This prevents a slow CDN response and the fallback bundle
+        // from both booting Sveltia in the same page.
+        if (!useLocal) {
+          if (note) note.textContent = '正在连接界面资源，首次载入可能需要数秒。';
+          useLocal = !(await cdnReachable(cdnSrc));
+        }
+
+        try {
+          await loadCmsScript(useLocal ? localSrc : cdnSrc, 0);
+        } catch (error) {
+          if (!useLocal) {
+            if (note) note.textContent = '正在切换到本地界面脚本…';
+            try {
+              await loadCmsScript(localSrc, 0);
+              return;
+            } catch (fallbackError) { /* Report one useful error below. */ }
+          }
+          if (loading) {
+            loading.querySelector('p').textContent = '管理面板脚本载入失败。请检查网络，或刷新后重试。';
+          }
+        }
+      })();
+
+      window.setTimeout(function () {
+        if (document.querySelector('.app-shell') || root.classList.contains('is-offline')) return;
+        var note = loading && loading.querySelector('.loader-note');
+        if (note) {
+          note.textContent = '载入时间较长。请检查网络连接，或查看浏览器控制台中的配置错误。';
+        }
+      }, 20000);
+    })();
+  </script>
+</body>
+</html>

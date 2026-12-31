@@ -1,0 +1,114 @@
+# 此文件由 scripts/build.mjs 根据 site.config.json 自动生成，请勿直接修改 dist/ 中的副本。
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: YQ-33-tz/SUC
+  branch: main
+  auth_methods:
+    - token
+site_url: https://yq-33-tz.github.io/SUC/
+media_folder: public/uploads
+public_folder: /SUC/uploads
+collections:
+  - name: archives
+    label: 档案
+    label_singular: 档案
+    icon: description
+    folder: content
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: code
+    summary: '{{fields.code}} · {{fields.title}}'
+    sortable_fields:
+      - order
+      - code
+      - title
+      - category
+      - status
+      - updated
+    preview_path: SUC/archives/{{slug}}.html
+    fields:
+      - name: code
+        label: 编号
+        widget: string
+        hint: 唯一编号，例如 GOC-1079-5。只用英文字母、数字、点、下划线和连字符，并会用作文件名。
+      - name: title
+        label: 标题
+        widget: string
+      - name: category
+        label: 分类
+        widget: select
+        options:
+          - 人物档案
+          - 规则档案
+          - 组织档案
+          - 器物档案
+          - 项目档案
+          - 序列档案
+          - 故事档案
+          - 站务档案
+      - name: status
+        label: 状态
+        widget: select
+        options:
+          - 已归档
+          - 已修订
+          - 设计稿
+          - 待核验
+          - 已封存
+      - name: classification
+        label: 档案等级（可选）
+        widget: string
+        required: false
+        hint: 例如 S 级。留空时，档案页不显示该元数据。
+      - name: summary
+        label: 摘要（可选）
+        widget: text
+        required: false
+        hint: 显示在首页、档案索引与档案页标题下方，建议 1–2 句。
+      - name: alert
+        label: 异常警示（可选）
+        widget: string
+        required: false
+        hint: 仅在确有危险或异常警示时填写，档案页会以警示红显示；留空不显示。
+      - name: image
+        label: 配图（可选）
+        widget: image
+        required: false
+        hint: 上传后保存到 public/uploads/，并自动写入 frontmatter。
+      - name: image_alt
+        label: 配图说明（可选）
+        widget: string
+        required: false
+        hint: 用于图片替代文本与图注。
+      - name: source
+        label: 来源备注（可选）
+        widget: string
+        required: false
+        hint: 说明本页据哪份工作区文档或哪些版本整理。
+      - name: updated
+        label: 修订日期（可选）
+        widget: string
+        required: false
+        pattern:
+          - ^\d{4}-\d{2}-\d{2}$
+          - 请使用 YYYY-MM-DD 格式，例如 2026-12-28
+        hint: 格式：YYYY-MM-DD。
+      - name: order
+        label: 排序值
+        widget: number
+        value_type: int
+        default: 100
+        required: false
+        hint: 数值越小越靠前；相同值按编号排序。
+      - name: featured
+        label: 在首页展示
+        widget: boolean
+        default: false
+        required: false
+        hint: 首页最多显示前六条勾选的档案。
+      - name: body
+        label: 正文（Markdown）
+        widget: markdown

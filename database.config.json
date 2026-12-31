@@ -1,0 +1,5 @@
+{
+  "driver": "sqlite",
+  "path": "data/suc.sqlite",
+  "sessionDays": 30
+}

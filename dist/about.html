@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阅览说明 — SUC 档案终端</title>
+  <meta name="description" content="关于 SUC 档案终端 的阅览方式、编录规则、内容来源与更新机制。">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0c0c">
+  <meta name="generator" content="SUC static builder">
+  <link rel="canonical" href="https://yq-33-tz.github.io/SUC/about.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SUC 档案终端">
+  <meta property="og:title" content="阅览说明 — SUC 档案终端">
+  <meta property="og:description" content="关于 SUC 档案终端 的阅览方式、编录规则、内容来源与更新机制。">
+  <meta property="og:url" content="https://yq-33-tz.github.io/SUC/about.html">
+</head>
+<body class="page about-page" data-page="about" data-api-base="api">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="SUC 档案终端 首页">
+        <span class="brand-mark">SUC</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">档案终端</span>
+      </a>
+      <div class="header-end">
+        <nav class="site-nav" aria-label="主导航">
+          <a href="index.html">首页</a>
+          <a href="archives/index.html">档案索引</a>
+          <a href="about.html" aria-current="page">阅览说明</a>
+        </nav>
+        <div class="header-auth" data-auth-area>
+          <button class="auth-link" type="button" data-open-dialog="login-dialog">登录</button>
+          <button class="auth-button" type="button" data-open-dialog="register-dialog">注册</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+  <section class="wrap page-head page-head--about">
+    <div class="page-topline">
+      <span class="mono">SUC // COLOPHON</span>
+      <span class="mono">READ ME FIRST</span>
+    </div>
+    <h1>阅览说明</h1>
+    <p class="page-lede">一份公开的个人档案，一套简单的编录规则。</p>
+  </section>
+
+  <div class="wrap about-grid">
+    <section class="about-card">
+      <p class="eyebrow mono">01 / OPEN ACCESS</p>
+      <h2>直接打开，就是全部。</h2>
+      <p>没有付费墙，首页、档案索引、单篇档案与本页对所有人开放。你可以选择注册账户：站点服务运行时账户保存在 SQLite 数据库，纯静态部署时退回浏览器本地存储。注册不是阅读前提，页面不加载统计脚本，也不写入跟踪 Cookie。</p>
+    </section>
+    <section class="about-card">
+      <p class="eyebrow mono">02 / SINGLE SOURCE</p>
+      <h2>每一条记录，都从一个 Markdown 文件出发。</h2>
+      <p>每篇档案是 <code>content/</code> 下的一个 <code>.md</code> 文件。编号、标题、分类、状态、可选档案等级与配图保存在 YAML frontmatter 中；首页、索引、相邻卷宗与站点地图均由构建脚本从同一内容源生成。</p>
+    </section>
+    <section class="about-card">
+      <p class="eyebrow mono">03 / EDITORIAL RULE</p>
+      <h2>保留歧义，不替作者定稿。</h2>
+      <p>示例档案据工作区内的整理稿转写。用户原设、助手补写与待定草案分层处理；存在冲突的编号或版本在正文中注明，不擅自合并。这里记录的是虚构设定，不代表任何现实机构、人物或事件。</p>
+    </section>
+    <section class="about-card">
+      <p class="eyebrow mono">04 / PUBLISHING</p>
+      <h2>表单保存，Git 提交，自动重建。</h2>
+      <p>作者通过 Sveltia CMS 表单编辑档案；保存会向 GitHub 仓库提交一次 commit，随后 GitHub Actions 重新生成静态产物。访客访问的始终只是 HTML、CSS、JavaScript 与图片，没有数据库，也没有服务端运行时。</p>
+    </section>
+  </div>
+
+  <section class="wrap about-note" aria-label="站点边界">
+    <div>
+      <p class="eyebrow mono">NOTE / 边界</p>
+      <h2>SUC 是个人虚构设定企划的档案终端。</h2>
+      <p>它与 SCP 基金会及其衍生社区没有隶属关系，也不自称其官方版本。风格上的克制与档案感，是对一种阅读形式的借用；所有条目、人物和规则均属于个人创作或整理。</p>
+    </div>
+    <div class="about-actions">
+      <a class="button" href="archives/index.html">翻阅档案索引 <span aria-hidden="true">→</span></a>
+      <a class="button button--quiet" href="admin/index.html">维护入口</a>
+    </div>
+  </section>
+
+  <section class="wrap about-meta" aria-label="站点资料">
+    <dl class="about-meta-list">
+      <div><dt>内容目录</dt><dd class="mono">content/*.md</dd></div>
+      <div><dt>配图目录</dt><dd class="mono">public/uploads/</dd></div>
+      <div><dt>构建方式</dt><dd>Node.js 静态生成</dd></div>
+      <div><dt>数据存储</dt><dd>SQLite（站点服务）/ 浏览器本地（静态）</dd></div>
+      <div><dt>托管目标</dt><dd>GitHub Pages</dd></div>
+    </dl>
+    <a class="text-link" href="https://github.com/YQ-33-tz/SUC" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库 <span aria-hidden="true">↗</span></a>
+  </section>
+  </main>
+  
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro">
+        <a class="footer-brand" href="index.html">
+          <span class="footer-wordmark">SUC</span>
+          <span>档案终端</span>
+        </a>
+        <p>收存不该被遗忘的记录。</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-label">站点</p>
+        <a href="archives/index.html">档案索引</a>
+        <a href="about.html">阅览说明</a>
+        <a href="admin/index.html">维护入口</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-label">阅览</p>
+        <p>个人虚构档案库</p>
+        <p>公开阅览 · 注册可选</p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2027 SUC 档案终端</span>
+      <span class="mono">STATIC / NO TRACKING / FICTION ONLY</span>
+    </div>
+  </footer>
+  
+  <dialog class="site-dialog" id="register-dialog" aria-labelledby="register-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <p class="dialog-topline mono"><span>ACCOUNT / 注册</span><span>LOCAL ONLY</span></p>
+        <button class="dialog-close" type="button" data-dialog-close aria-label="关闭注册窗口">×</button>
+      </div>
+      <h2 class="dialog-title" id="register-title">创建本地账户</h2>
+      <p class="dialog-note">站点服务运行时，账户保存在站点 SQLite 数据库；以纯静态方式打开时会退回浏览器本地存储。请勿使用真实密码。</p>
+      <form class="site-form" id="register-form" novalidate>
+        <div class="form-field">
+          <label for="register-username">用户名</label>
+          <input id="register-username" name="username" type="text" autocomplete="username" maxlength="24" required placeholder="2–24 个字符，可用中文、字母、数字、_、-">
+        </div>
+        <div class="form-field">
+          <label for="register-email">邮箱</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" maxlength="120" required placeholder="name@example.com">
+        </div>
+        <div class="form-field">
+          <label for="register-password">密码</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" maxlength="64" required placeholder="至少 8 位，包含字母与数字">
+        </div>
+        <div class="form-field">
+          <label for="register-confirm">确认密码</label>
+          <input id="register-confirm" name="confirm" type="password" autocomplete="new-password" maxlength="64" required placeholder="再次输入密码">
+        </div>
+        <label class="checkbox-field">
+          <input id="register-agree" name="agree" type="checkbox" required>
+          <span>我已了解：本站内容皆为虚构，仅作诡异爱好者交流，请勿当真。</span>
+        </label>
+        <p class="form-error" id="register-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="button" type="submit">注册账户</button>
+        </div>
+      </form>
+      <p class="dialog-switch">已有本地账户？<button class="link-button" type="button" data-open-dialog="login-dialog">去登录</button></p>
+    </div>
+  </dialog>
+
+  <dialog class="site-dialog" id="login-dialog" aria-labelledby="login-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <p class="dialog-topline mono"><span>ACCOUNT / 登录</span><span>LOCAL ONLY</span></p>
+        <button class="dialog-close" type="button" data-dialog-close aria-label="关闭登录窗口">×</button>
+      </div>
+      <h2 class="dialog-title" id="login-title">登录本地账户</h2>
+      <p class="dialog-note">使用站点数据库中保存的账户登录；纯静态预览时使用浏览器本地账户。</p>
+      <form class="site-form" id="login-form" novalidate>
+        <div class="form-field">
+          <label for="login-username">用户名</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" maxlength="24" required placeholder="注册时使用的用户名">
+        </div>
+        <div class="form-field">
+          <label for="login-password">密码</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="64" required placeholder="输入密码">
+        </div>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="button" type="submit">登录</button>
+        </div>
+      </form>
+      <p class="dialog-switch">还没有账户？<button class="link-button" type="button" data-open-dialog="register-dialog">去注册</button></p>
+    </div>
+  </dialog>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+  
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
